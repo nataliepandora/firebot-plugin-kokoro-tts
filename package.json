@@ -1,8 +1,8 @@
 {
-  "name": "firebot-plugin-template",
-  "pluginOutputName": "starterPlugin",
-  "version": "1.0.0",
-  "description": "A starter Firebot plugin",
+  "name": "firebot-kokoro-tts",
+  "pluginOutputName": "kokoro-fastapi",
+  "version": "0.0.1",
+  "description": "A plugin for using a local Kokoro-FastAPI TTS server.",
   "main": "",
   "scripts": {
     "build": "tsdown",
@@ -10,7 +10,7 @@
     "copy": "node ./scripts/copy-build.js",
     "test": "jest"
   },
-  "author": "ebiggz",
+  "author": "NataliePandora",
   "license": "GPL-3.0",
   "devDependencies": {
     "@crowbartools/firebot-types": "^5.67.0",
