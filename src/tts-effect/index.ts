@@ -7,7 +7,7 @@ type EffectModel = {
 
 const exampleEffect: EffectType<EffectModel> = {
   definition: {
-    id: "starter-plugin:example-effect",
+    id: "kokoro:tts-event",
     name: "Kokoro-FastAPI TTS",
     description: "Read a message aloud using Kokoro-FastAPI",
     icon: "fad fa-flask",
@@ -29,6 +29,28 @@ const exampleEffect: EffectType<EffectModel> = {
   onTriggerEvent: async (event) => {
     const { message } = event.effect;
     firebot.logger.info(`[Example Effect] ${message}`);
+    const params = firebot.parameters.getAll();
+    const baseUrl = params.kokoroUrl as string;
+    const url = `${baseUrl.replace(/\/+$/, "")}/v1/audio/speech`
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        "input": message,
+        "voice": "af_heart",
+      }),
+    });
+    if (!response.ok) throw new Error(`Kokoro request failed: ${response.status} ${await response.text()}`);
+    const audio = Buffer.from(await response.arrayBuffer());
+    const mimeType = response.headers.get("content-type") || "audio/mpeg";
+    const dataUrl = `data:${mimeType};base64,${audio.toString("base64")}`;
+    firebot.frontendCommunicator.send("playsound", {
+      isUrl: true,
+      url: dataUrl,
+      volume: 5,
+    });
     return true;
   },
 };

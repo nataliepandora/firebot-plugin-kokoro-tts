@@ -1,11 +1,8 @@
-import firebot, { ButtonParameter, Plugin } from "@crowbartools/firebot-types";
+import firebot, { Plugin } from "@crowbartools/firebot-types";
 import ttsEffect from "./tts-effect";
 
 type Params = {
-  message: string;
   kokoroUrl: string;
-  voices: string[];
-  refresh: ButtonParameter;
 };
 
 const plugin: Plugin<Params> = {
@@ -29,31 +26,13 @@ const plugin: Plugin<Params> = {
       title: "Kokoro-FastAPI Server Address",
       description: "Hostname and port for the Kokoro-FastAPI server.",
     },
-    {
-      type: "button",
-      name: "refresh",
-      title: "refresh voices",
-      backendEventName: "kokoro:refresh",
-      buttonText: "Refresh Voices",
-      buttonType: "primary",
-    },
-    {
-      name: "voices",
-      type: "multiselect",
-      default: ["af_heart"],
-      title: "Selected Voices",
-      description: "Voices to combine for use by the TTS effect",
-      secondaryDescription: "Select at least one voice to use",
-      settings: {
-        options: [{id: "af_heart", name: "af_heart"}],
-      },
-    },
   ],
   registers: {
     effects: [ttsEffect],
   },
   onLoad: (context) => {
-    
+  },
+  onParameterUpdate: (context) => {
   },
 };
 
