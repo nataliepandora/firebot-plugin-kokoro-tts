@@ -16,7 +16,7 @@ const plugin: Plugin<Params> = {
     },
     version: "0.0.1",
     author: "NataliePandora",
-    website: "https://www.github.com/NataliePandora/firebot-kokoro-tts",
+    website: "https://www.github.com/NataliePandora/firebot-plugin-kokoro-tts",
   },
   parametersSchema: [
     {
